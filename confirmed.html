@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ykstakip</title>
+<style>
+  :root {
+    --amber: #F5A623;
+    --coral: #FF6B4A;
+    --cream: #FFF8EE;
+    --ink: #1A1A1A;
+    --muted: #6B6459;
+    --card: #FFFFFF;
+    --border: #F0E4D4;
+    --bg: var(--cream);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16130F;
+      --card: #211B15;
+      --ink: #F5EFE6;
+      --muted: #B7AC9B;
+      --border: #33291D;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .dot {
+    width: 64px; height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+  }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  p { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  a.btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    padding: 14px 30px;
+    border-radius: 999px;
+  }
+  .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="dot">✓</div>
+  <h1 id="title">İşlem Tamamlandı</h1>
+  <p id="message">Şimdi Ykstakip uygulamasına dönebilirsin.</p>
+  <a class="btn" id="openApp" href="ykstakip://login-callback">Uygulamayı Aç</a>
+  <p class="hint">Yukarıdaki butona dokun, ya da Ykstakip'e elinle geri dön.</p>
+</main>
+
+<script>
+  var hash = window.location.hash.replace(/^#/, '');
+  var params = new URLSearchParams(hash);
+  var type = params.get('type');
+
+  var title = document.getElementById('title');
+  var message = document.getElementById('message');
+  var openApp = document.getElementById('openApp');
+
+  if (type === 'recovery') {
+    title.textContent = 'Şifre Sıfırlama Onaylandı';
+    message.textContent = 'Şimdi Ykstakip uygulamasına dönüp yeni şifreni belirleyebilirsin.';
+  } else if (type === 'signup' || type === 'email_change') {
+    title.textContent = 'E-postan Onaylandı';
+    message.textContent = 'Artık Ykstakip uygulamasına dönüp giriş yapabilirsin.';
+  }
+
+  // Otomatik yönlendirme kasten yok: bazı tarayıcılar kayıtsız bir özel şemaya
+  // gidince sayfayı boşaltıyor — tam da önlemeye çalıştığımız sorun. Kullanıcı
+  // butona kendi dokunur, sayfa her durumda okunaklı kalır.
+  var target = 'ykstakip://login-callback' + (hash ? ('#' + hash) : '');
+  openApp.href = target;
+</script>
+
+</body>
+</html>
