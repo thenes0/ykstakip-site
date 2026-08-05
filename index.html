@@ -27,32 +27,123 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     line-height: 1.6;
   }
-  main {
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-    padding: 32px 24px;
-    text-align: center;
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
-  .dot {
-    width: 64px; height: 64px;
-    border-radius: 20px;
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .brand .dot {
+    width: 30px; height: 30px;
+    border-radius: 9px;
     background: linear-gradient(135deg, var(--amber), var(--coral));
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
-    margin: 0 auto 20px;
+    font-size: 16px;
   }
-  h1 { font-size: 22px; margin: 0 0 10px; }
-  p { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  nav {
+    display: flex;
+    gap: 4px;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 12px 12px;
+    overflow-x: auto;
+  }
+  nav a {
+    flex: none;
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--border); color: var(--ink); }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 20px 80px; }
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 88px; }
+  section:last-child { border-bottom: none; }
+  h1 { font-size: 30px; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 0 0 14px; }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { color: var(--muted); margin: 0 0 14px; }
+  .hero p { font-size: 17px; max-width: 60ch; }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--coral);
+    background: color-mix(in srgb, var(--coral) 12%, transparent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .iban-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 18px 0;
+  }
+  .iban-box .label { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .iban-box .value { font-size: 17px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.5px; }
+  button.copy {
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 999px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+  @media (max-width: 480px) { .split { grid-template-columns: 1fr; } }
+  .split .tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+  }
+  .split .tile .pct { font-size: 28px; font-weight: 800; color: var(--coral); }
+  .split .tile .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
   a.btn {
     display: inline-block;
     text-decoration: none;
@@ -60,48 +151,148 @@
     font-size: 15px;
     color: white;
     background: linear-gradient(135deg, var(--amber), var(--coral));
-    padding: 14px 30px;
+    padding: 12px 26px;
     border-radius: 999px;
   }
-  .hint {
-    margin-top: 18px;
+  .note {
     font-size: 13px;
     color: var(--muted);
+    border-left: 3px solid var(--coral);
+    padding: 10px 14px;
+    margin-top: 18px;
+    background: color-mix(in srgb, var(--coral) 6%, transparent);
+    border-radius: 0 10px 10px 0;
+  }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 32px 20px 48px;
   }
 </style>
 </head>
 <body>
 
+<header>
+  <div class="brand-bar">
+    <div class="brand"><span class="dot">🌙</span> Ykstakip</div>
+  </div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#gizlilik">Gizlilik Politikası</a>
+    <a href="#bagis">Bağış</a>
+    <a href="#istek-oneri">İstek &amp; Öneri</a>
+  </nav>
+</header>
+
 <main>
-  <div class="dot">✓</div>
-  <h1 id="title">İşlem Tamamlandı</h1>
-  <p id="message">Şimdi Ykstakip uygulamasına dönebilirsin.</p>
-  <a class="btn" id="openApp" href="ykstakip://login-callback">Uygulamayı Aç</a>
-  <p class="hint">Yukarıdaki butona dokun, ya da Ykstakip'e elinle geri dön.</p>
+
+  <section id="anasayfa" class="hero">
+    <span class="badge">YKS Hazırlık Uygulaması</span>
+    <h1>Ykstakip ile çalışmanı düzenli takip et.</h1>
+    <p>
+      Odak seansları, deneme sonuçları, hata defteri, ajanda ve YKS sayacı — hepsi tek bir
+      uygulamada. Ykstakip, YKS'ye hazırlanan öğrencilerin çalışma alışkanlıklarını görünür
+      kılmak için geliştiriliyor.
+    </p>
+  </section>
+
+  <section id="gizlilik">
+    <h2>Gizlilik Politikası</h2>
+    <div class="card">
+      <p>
+        Ykstakip; çalışma sürelerini, konu takibini, deneme sonuçlarını ve hata kayıtlarını
+        cihazında saklar. Bu veriler yalnızca sana çalışma alışkanlıklarını ve ilerlemeni
+        göstermek için kullanılır, üçüncü taraflarla paylaşılmaz veya satılmaz.
+      </p>
+      <h3>Bulut Senkronizasyonu</h3>
+      <p>
+        Bulut senkronizasyonunu açarsan, verilerin KVKK'ya uygun şekilde AB (İrlanda)
+        bölgesinde barındırılan sunucularımıza şifreli bağlantı üzerinden aktarılır; böylece
+        cihaz değiştirdiğinde verilerin kaybolmaz. Bu tercihi istediğin zaman uygulama
+        içinden Ayarlar'dan kapatabilirsin.
+      </p>
+      <h3>Hesap Bilgileri</h3>
+      <p>
+        Hesap oluştururken yalnızca e-posta adresin alınır ve kimlik doğrulama için kullanılır.
+      </p>
+      <h3>Haklarınız</h3>
+      <p>
+        Verilerinin tamamının indirilmesini veya kalıcı olarak silinmesini (unutulma hakkı)
+        uygulama içinden Ayarlar → Verilerim (KVKK) bölümünden istediğin zaman talep
+        edebilirsin.
+      </p>
+      <h3>İletişim</h3>
+      <p>
+        Gizlilikle ilgili sorularını <a href="mailto:eneskcbs230@gmail.com">eneskcbs230@gmail.com</a>
+        adresine iletebilirsin.
+      </p>
+    </div>
+  </section>
+
+  <section id="bagis">
+    <h2>Bağış</h2>
+    <p>
+      Ykstakip şimdilik ve her zaman ücretsiz olacak. Geliştirmeye devam edebilmem için
+      destek olmak istersen aşağıdaki IBAN'ı kullanabilirsin.
+    </p>
+
+    <div class="iban-box">
+      <div>
+        <div class="label">Halil Enes Kocabaş</div>
+        <div class="value" id="iban">TR13 0004 6002 1288 8000 3221 13</div>
+      </div>
+      <button class="copy" onclick="copyIBAN()">IBAN'ı Kopyala</button>
+    </div>
+
+    <div class="split">
+      <div class="tile">
+        <div class="pct">%60</div>
+        <div class="label">Hayır kurumlarına bağışlanır</div>
+      </div>
+      <div class="tile">
+        <div class="pct">%40</div>
+        <div class="label">Uygulamanın geliştirilmesine harcanır</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;">
+      Aldığım bağışların %60'ını düzenli olarak güvenilir hayır kurumlarına yönlendiriyorum;
+      kalan %40'ı Ykstakip'in geliştirilmesi (sunucu, araç ve zaman maliyetleri) için
+      kullanıyorum.
+    </p>
+  </section>
+
+  <section id="istek-oneri">
+    <h2>İstek &amp; Öneri</h2>
+    <p>
+      Uygulamada görmek istediğin bir özellik mi var, yoksa bir şey mi aksıyor? Aşağıdaki
+      adrese yazman yeterli — her mesajı okuyorum.
+    </p>
+    <a class="btn" href="mailto:eneskcbs230@gmail.com?subject=Ykstakip%20-%20%C4%B0stek%2FÖneri">
+      E-posta Gönder
+    </a>
+    <div class="note">
+      Not: Bu bir form değil, doğrudan e-posta istemcini açar. Bir tane kurmak istersen
+      bana söyle, birlikte ekleyelim.
+    </div>
+  </section>
+
 </main>
 
+<footer>
+  © 2026 Ykstakip · Enes Kocabaş
+</footer>
+
 <script>
-  var hash = window.location.hash.replace(/^#/, '');
-  var params = new URLSearchParams(hash);
-  var type = params.get('type');
-
-  var title = document.getElementById('title');
-  var message = document.getElementById('message');
-  var openApp = document.getElementById('openApp');
-
-  if (type === 'recovery') {
-    title.textContent = 'Şifre Sıfırlama Onaylandı';
-    message.textContent = 'Şimdi Ykstakip uygulamasına dönüp yeni şifreni belirleyebilirsin.';
-  } else if (type === 'signup' || type === 'email_change') {
-    title.textContent = 'E-postan Onaylandı';
-    message.textContent = 'Artık Ykstakip uygulamasına dönüp giriş yapabilirsin.';
+  function copyIBAN() {
+    const text = document.getElementById('iban').textContent;
+    navigator.clipboard.writeText(text.replace(/\s+/g, ''));
+    const btn = document.querySelector('button.copy');
+    const original = btn.textContent;
+    btn.textContent = 'Kopyalandı ✓';
+    setTimeout(() => { btn.textContent = original; }, 1500);
   }
-
-  // Otomatik yönlendirme kasten yok: bazı tarayıcılar kayıtsız bir özel şemaya
-  // gidince sayfayı boşaltıyor — tam da önlemeye çalıştığımız sorun. Kullanıcı
-  // butona kendi dokunur, sayfa her durumda okunaklı kalır.
-  var target = 'ykstakip://login-callback' + (hash ? ('#' + hash) : '');
-  openApp.href = target;
 </script>
 
 </body>
